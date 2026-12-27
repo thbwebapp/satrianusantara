@@ -48,6 +48,7 @@ Versi 1.0.0 mengimpor berkas Jawa langsung di `main, dialog, dunia, misi, peta, 
 ```bash
 python3 alat/uji/server.py &                         # http://127.0.0.1:8123
 python3 alat/uji/cek_letak.py                        # tidak boleh ada <<<<
+python3 alat/uji/jaringan.py .5 3 putus              # internet putus-putus: daftar TIDAK MUNCUL harus kosong
 python3 alat/uji/main_bot.py u1 u2 … u9              # bot menamatkan cerita; semua harus True
 python3 alat/uji/samping.py                          # misi sampingan dan jalan kaki
 python3 alat/uji/foto_contoh.py                      # foto /tmp/g_*.jpg, lihat satu per satu
@@ -60,3 +61,11 @@ Lihat juga layar HP mendatar 844×390 dan tegak 390×844. Batas mutu Ringan: 150
 2. Naikkan versi, tulis CHANGELOG, buat PR, merge.
 3. Model game bergaya kartun ringan, jadi tetap di repo ini; Koleksi Model 3D punya gaya sendiri.
 4. Laporkan ke pemilik dalam bahasa Indonesia, paling banyak 10 baris: tautan, versi, isi wilayah, yang belum diuji.
+
+## Mengunduh berkas (sejak 1.0.3)
+- Semua berkas diambil lewat `js/muat.js` (`unduh(url, kepentingan)`), jangan memakai `fetch` atau `loadAsync` langsung. Berkas yang gagal diulang sendiri dan `.glb` diperiksa utuh.
+- Jangan menunggu `aktor.siap` tanpa batas di dialog atau adegan: pakai `tunggu(aktor.siap, 5000)`. Tokoh boleh menyusul; siluet emas tampil sementara.
+- Tokoh, musuh, dan potret baru harus ikut di `Dunia.sisa()` supaya disiapkan sambil bermain (yang berasal dari WARGA, TIPE, dan HEWAN sudah otomatis).
+- Laci di perangkat bernama `satria-<VERSI>`, jadi setiap perubahan berkas wajib menaikkan `VERSI` di `js/inti.js`.
+- Sebelum rilis jalankan `python3 alat/daftar_berkas.py` (memperbarui `data/berkas.json` untuk `periksa.html`). Sesudah rilis buka https://satrianusantara.thbschool.com/periksa.html: harus tertulis "Semua … berkas lengkap".
+- Langkah misi `pergi` dengan `pandu: 1` membuat Kancil berlari di depan menuju tujuan.

@@ -6,6 +6,7 @@
     let lama = null, tM = 0, px = 0, pz = 0, py = 0, tk = 0; const selesai = () => typeof sampai === 'function' ? sampai() : G.data.misi.selesai.includes(sampai); const akhir = B.t + maksDetik; let obatT = 0;
     while (!selesai() && B.t < akhir) {
       if (G.mode === 'teka') { for (let i = 0; i < 6; i++) { G.teka.jawabUji?.(); await new Promise((r) => setTimeout(r, 15)); } langkah(1 / 30); B.t += 1 / 30; continue; }
+      if (G.mode === 'menu') { G.ui.tutup(); continue; }
       if (G.mode !== 'main') { for (let i = 0; i < 6; i++) langkah(1 / 30); B.t += .2; await new Promise((r) => setTimeout(r, 4)); continue; }
       const P = G.pemain, id = G.data.misi.lacak, L = id && G.misi.langkah(id), kunci = id + ':' + G.data.misi.aktif[id]?.l + JSON.stringify(G.data.misi.aktif[id]?.sub || ''); if (kunci !== lama) { if (L) cat(`${id} langkah ${G.data.misi.aktif[id].l + 1}: ${L.t} ${L.k || L.d || L.id || ''}`); lama = kunci; tM = B.t; tk = 0; }
       if (B.t - tM > 150) { cat('MACET di ' + kunci + ' pos ' + [P.pos.x, P.pos.y, P.pos.z].map((v) => v.toFixed(1)) + ' st ' + P.st + ' target ' + JSON.stringify(G.misi.penanda())); B.macet++; return false; }
