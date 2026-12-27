@@ -1,4 +1,5 @@
 // misi.js - mesin misi: menjalankan langkah-langkah dari berkas cerita wilayah
+import { tunggu } from './muat.js';
 import { THREE, jarak2, putarKe, redam } from './alat.js';
 import { BARANG, G, HERO, beri, hpMaks, kabar, pada, pakai, punya } from './inti.js';
 import { DIALOG, GRUP, MISI } from './wilayah/jawa_cerita.js';
@@ -29,7 +30,7 @@ export class Misi {
     delete this.D.aktif[id]; this.D.selesai.push(id); G.ui.selesaiMisi(M, M.hadiah); for (const [b, n] of Object.entries(M.hadiah || {})) beri(b, n, true); G.suara?.main('selesai'); if (this.D.lacak === id) this.D.lacak = Object.keys(this.D.aktif)[0] || null; kabar('misi'); kabar('misiSelesai', id); G.simpan?.(); if (M.lanjut) this.nanti(3.2, () => this.mulai(M.lanjut));
   }
   kuasa(k) { if (G.data.kuasa.includes(k)) return; G.data.kuasa.push(k); G.ui.kekuatan(k); G.suara?.main('kuasa'); if (k === 'brajamusti') { G.efek.tiang(G.pemain.pos, '#ffd76a', 1.8, 1.4, 18); G.efek.gelombang(G.pemain.pos, 8, '#ffd76a', 1); G.dunia.zirah.visible = false; } }
-  gabung(h) { const D = G.data; if (D.regu.includes(h)) return; D.regu.push(h); D.hp[h] = hpMaks(h); G.pemain.tambah(h).then(() => { kabar('ganti'); G.ui.bergabung(h); }); }
+  gabung(h) { const D = G.data; if (D.regu.includes(h)) return; D.regu.push(h); D.hp[h] = hpMaks(h); tunggu(G.pemain.tambah(h), 6000).then(() => { kabar('ganti'); G.ui.bergabung(h); }); }
   // ---- setiap bingkai
   tik(dt) {
     for (let i = this.tunda.length - 1; i >= 0; i--) { const t = this.tunda[i]; if (G.mode === 'main' || t[0] > .2) t[0] -= dt; if (t[0] <= 0 && G.mode === 'main') { this.tunda.splice(i, 1); t[1](); } } if (G.mode !== 'main') return; const P = G.pemain, p = P.pos;
@@ -64,6 +65,8 @@ export class Misi {
     const O = [], q = this.D.aktif[id]; if (!q) return O; const L = this.langkah(id), satu = (s) => { const a = (x, z, y) => O.push({ x, z, y: y ?? G.medan.lantai(x, z, 999) + 1.4, j: MISI[id].j }); if (s.t === 'pergi' || (s.t === 'teka' && s.ke && !s.npc)) a(...this.titik(s.ke)); else if (s.npc) a(...this.npc(s.npc)); else if (s.t === 'kalah') { const k = G.musuh.grup[s.grup], h = k.ada ? k.L.find((m) => m.hidup) : null; h ? a(h.pos.x, h.pos.z, h.pos.y + h.t) : a(k.x, k.z); } else if (s.t === 'peti') a(PETI[s.peti][0], PETI[s.peti][1]); else if (s.t === 'periksa' || s.t === 'kumpul') for (const t of this.titikMisi()) a(t.x, t.z); else if (s.t === 'antar') a(s.ke.x, s.ke.z); };
     if (L.t === 'banyak') L.sub.forEach((s, i) => q.sub[i] || satu(s)); else satu(L); return O;
   }
+  // arah menuju tujuan bila langkah misi yang dilacak dipandu Kancil
+  panduan() { const id = this.D.lacak, L = id && this.D.aktif[id] && this.langkah(id); if (!L?.pandu) return null; const [x, z] = this.titik(L.ke), p = G.pemain.pos, d = Math.hypot(x - p.x, z - p.z); return d < 3 ? null : { x: (x - p.x) / d, z: (z - p.z) / d }; }
   uraian(id) { const q = this.D.aktif[id], L = this.langkah(id); if (!L) return []; const teks = (s) => (s.k || 'Lanjutkan cerita') + (s.t === 'kumpul' ? ` (${q.ambil?.length || 0}/${s.n})` : s.t === 'hitung' && s.ev === 'melayang' ? ` (${Math.floor(q.n)}/${s.n})` : s.t === 'punya' ? ' · ' + Object.entries(s.b).map(([b, n]) => `${BARANG[b].n} ${Math.min(n, punya(b))}/${n}`).join(', ') : ''); return L.t === 'banyak' ? L.sub.map((s, i) => [teks(s), !!q.sub[i]]) : [[teks(L), false]]; }
 }
 export { MISI };

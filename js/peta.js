@@ -1,4 +1,5 @@
 // peta.js - peta Nusantara (geser, perbesar, pindah cepat) dan peta kecil
+import { unduhJson } from './muat.js';
 import { h, jepit } from './alat.js';
 import { G } from './inti.js';
 import { ikon } from './ikon.js';
@@ -8,7 +9,7 @@ export const TEMPAT = { ujung_kulon: 'Pantai Ujung Kulon', karuhun: 'Kampung Kar
 const KX = 200, KZ = 240, X = (lon) => (lon - 110) * KX, Z = (lat) => -(lat + 7.3) * KZ;
 let D = null, awan = null;
 export async function muatPeta(citra) {
-  D = await (await fetch('data/nusantara.json')).json(); const M = G.medan, c = document.createElement('canvas'); c.width = M.nx; c.height = M.nz; const g = c.getContext('2d'); g.drawImage(citra, 0, 0, M.nx, M.nz); const im = g.getImageData(0, 0, M.nx, M.nz), d = im.data; for (let i = 0; i < M.nx * M.nz; i++) { const y = M.H[i]; if (y < 0) { d[i * 4 + 3] = 0; continue; } const kiri = M.H[i - 1] ?? y, atas = M.H[i - M.nx] ?? y, s = 1 + jepit((y - kiri) * .07 + (y - atas) * .07, -.3, .3); d[i * 4] = Math.min(255, d[i * 4] * s * 1.02 + 8); d[i * 4 + 1] = Math.min(255, d[i * 4 + 1] * s + 4); d[i * 4 + 2] = Math.min(255, d[i * 4 + 2] * s * .92 + 10); d[i * 4 + 3] = y < .5 ? 255 * jepit(y * 2 + .2) : 255; } g.putImageData(im, 0, 0); D.jawa = c;
+  D = await unduhJson('data/nusantara.json', 2); const M = G.medan, c = document.createElement('canvas'); c.width = M.nx; c.height = M.nz; const g = c.getContext('2d'); g.drawImage(citra, 0, 0, M.nx, M.nz); const im = g.getImageData(0, 0, M.nx, M.nz), d = im.data; for (let i = 0; i < M.nx * M.nz; i++) { const y = M.H[i]; if (y < 0) { d[i * 4 + 3] = 0; continue; } const kiri = M.H[i - 1] ?? y, atas = M.H[i - M.nx] ?? y, s = 1 + jepit((y - kiri) * .07 + (y - atas) * .07, -.3, .3); d[i * 4] = Math.min(255, d[i * 4] * s * 1.02 + 8); d[i * 4 + 1] = Math.min(255, d[i * 4 + 1] * s + 4); d[i * 4 + 2] = Math.min(255, d[i * 4 + 2] * s * .92 + 10); d[i * 4 + 3] = y < .5 ? 255 * jepit(y * 2 + .2) : 255; } g.putImageData(im, 0, 0); D.jawa = c;
 }
 const jalur = (g, P) => { g.beginPath(); P.forEach(([a, b], i) => g[i ? 'lineTo' : 'moveTo'](X(a), Z(b))); g.closePath(); };
 export class Peta {

@@ -1,9 +1,9 @@
 // inti.js - keadaan bersama seluruh game dan data simpanan
 import { jepit } from './alat.js';
-export const VERSI = '1.0.2';
+export const VERSI = '1.0.3';
 export const G = { mode: 'muat', jeda: false, dengar: {}, set: { suara: .8, musik: .6, mutu: 'otomatis', peka: 1, garis: true, bacakan: false, getar: true } };
 export const pada = (n, f) => (G.dengar[n] ||= []).push(f), kabar = (n, d) => { for (const f of G.dengar[n] || []) f(d); };
-export const dataBaru = () => ({ v: 1, nama: '', x: -940, z: -129, arah: 2.2, regu: ['gatotkaca'], aktif: 0, lv: 1, xp: 0, hp: {}, tenaga: {}, kepeng: 50, tas: { pisang: 3 }, pusaka: {}, gerbang: ['ujung_kulon'], peti: [], aksara: [], ambil: {}, misi: { selesai: [], aktif: {}, lacak: null }, kuasa: [], catatan: [], wilayah: ['jawa'], jam: 7.5, main: 0, kenal: [], piala: [], simpan: 0, lahir: Date.now() });
+export const dataBaru = () => ({ v: 1, nama: '', x: -940, z: -129, arah: 1.33, regu: ['gatotkaca'], aktif: 0, lv: 1, xp: 0, hp: {}, tenaga: {}, kepeng: 50, tas: { pisang: 3 }, pusaka: {}, gerbang: ['ujung_kulon'], peti: [], aksara: [], ambil: {}, misi: { selesai: [], aktif: {}, lacak: null }, kuasa: [], catatan: [], wilayah: ['jawa'], jam: 7.5, main: 0, kenal: [], piala: [], simpan: 0, lahir: Date.now() });
 // ---- pahlawan. serang = pengali; elemen = unsur jurus
 export const HERO = {
   gatotkaca: { nama: 'Gatotkaca', gelar: 'Otot Kawat Balung Wesi', el: 'bumi', w: '#e8b04a', hp: 1.25, at: 1.1, lebar: .42, gaya: 'pukul', jurus: { n: 'Hantaman Bumi', cd: 7, i: 'kepal', t: 'Meninju tanah sampai batu mencuat. Merusak semua musuh di sekitarnya dan memecahkan batu retak.' }, pamungkas: { n: 'Brajamusti', cd: 14, e: 60, i: 'braja', t: 'Ajian tinju petir emas. Butuh pecahan zirah dari Gunung Merapi.' }, pusaka: 'Kepalan Pringgandani' },

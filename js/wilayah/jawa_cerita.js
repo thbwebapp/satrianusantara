@@ -9,7 +9,7 @@ export const WARGA = [
   { id: 'laras', m: 'anak_p', di: 'karuhun', x: 11, z: -2, p: -1.2, k: 'Lambai', nama: 'Laras', s: ['Aku bisa main angklung! Digoyang, bukan dipukul.', 'Kak, benar otot Kakak dari kawat?'] },
   { id: 'nelayan', m: 'nelayan', di: 'ujung_kulon', x: 9, z: 5, p: -2, k: 'Diam', s: ['Hutan di seberang itu rumah badak bercula satu. Jumlahnya tinggal sedikit, jadi kami menjaganya bersama.'] },
   { id: 'pembatik', m: 'pembatik', di: 'cirebon', x: 0, z: -8.6, p: 0, k: 'Diam', s: ['Awan di kainku namanya mega mendung. Awan membawa hujan, dan hujan membawa kehidupan.'] },
-  { id: 'warga_c1', m: 'ibu', di: 'cirebon', x: -8, z: 5, p: 2.6, k: 'Diam', nama: 'Bu Ratna', s: ['Batik digambar dengan malam, yaitu lilin panas. Setelah dicelup, malamnya dilorod dengan air mendidih.'] },
+  { id: 'warga_c1', m: 'ibu', di: 'cirebon', x: -4.2, z: 3.6, p: .5, k: 'Diam', nama: 'Bu Ratna', s: ['Batik digambar dengan malam, yaitu lilin panas. Setelah dicelup, malamnya dilorod dengan air mendidih.'] },
   { id: 'warga_c2', m: 'anak_l', di: 'cirebon', x: 8, z: 6, p: -2, k: 'Lambai', nama: 'Dirga', s: ['Paman Sabda baru saja lewat sini. Lho, katanya kemarin dia di Trowulan?'] },
   { id: 'resi', m: 'resi', di: 'borobudur', x: 5, z: 26, p: 0, k: 'Diam', s: ['Berjalanlah mengelilingi candi searah jarum jam. Tiap dinding bercerita kepada orang yang sabar.', 'Di dunia nyata, stupa tidak boleh dipanjat ya. Batu tua ini harus kita jaga.'] },
   { id: 'warga_p1', m: 'dalang', di: 'prambanan', x: -9, z: 19, p: .5, k: 'Diam', nama: 'Juru Kunci Prambanan', s: ['Candi yang tengah tingginya empat puluh tujuh meter. Ketiganya untuk Brahma, Siwa, dan Wisnu.'] },
@@ -39,7 +39,7 @@ const T = (n, dx = 0, dz = 0, r = 6) => ({ di: n, dx, dz, r });
 export const MISI = {
   u1: { j: 'utama', bab: 'Bab 1 · Jawa', n: 'Jatuh dari Langit', lanjut: 'u2', hadiah: { xp: 60, kepeng: 30 }, langkah: [
     { t: 'adegan', id: 'pembuka' }, { t: 'dialog', d: 'u1_bangun' },
-    { t: 'pergi', k: 'Berjalan mengikuti Kancil ke tepi pantai', ke: T('ujung_kulon', 6, 8, 3.5), bantu: 'jalan' }, { t: 'dialog', d: 'u1_zirah' },
+    { t: 'pergi', k: 'Berjalan mengikuti Kancil ke tepi pantai', pandu: 1, ke: T('ujung_kulon', 6, 8, 3.5), bantu: 'jalan' }, { t: 'dialog', d: 'u1_zirah' },
     { t: 'peti', k: 'Panjat tebing kecil di selatan dan buka peti di atasnya', peti: 'p01', bantu: 'panjat' }, { t: 'dialog', d: 'u1_musuh' },
     { t: 'kalah', k: 'Kalahkan orang-orang bertopeng di dekat tanah genting', grup: 'k_pantai', bantu: 'serang' }, { t: 'dialog', d: 'u1_selesai' }] },
   u2: { j: 'utama', bab: 'Bab 1 · Jawa', n: 'Payung Pemanggil Angin', lanjut: 'u3', hadiah: { xp: 110, kepeng: 40 }, langkah: [

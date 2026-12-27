@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Periksa Satria Nusantara</title>
+<link rel="icon" href="gambar/ikon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/periksa.css">
+</head>
+<body>
+<main>
+  <h1>Periksa perangkat</h1>
+  <p>Halaman ini mengunduh semua berkas game dan memeriksa kemampuan perangkatmu. Tunggu sampai selesai, lalu kirim tangkapan layarnya.</p>
+  <p id="hasil" role="status">Memulai…</p>
+  <div class="rel"><i id="batang"></i></div>
+  <dl id="info"></dl>
+  <ul id="gagal"></ul>
+  <p><button type="button" id="bersih">Hapus berkas tersimpan lalu periksa lagi</button> <a href="./">Kembali ke game</a></p>
+</main>
+<script type="module" src="js/periksa.js"></script>
+</body>
+</html>
