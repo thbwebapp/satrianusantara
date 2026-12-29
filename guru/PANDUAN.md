@@ -1,6 +1,6 @@
 # Panduan Satria Nusantara - Guru
 
-Versi 1.0.0 – Sekolah Tunas Harum Bangsa
+Versi 1.0.1 – Sekolah Tunas Harum Bangsa
 
 ## Mulai
 1. Buka alamat aplikasi. Pertama kali: masukkan kode penyiapan dan buat akun admin.

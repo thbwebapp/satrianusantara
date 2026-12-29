@@ -1,4 +1,4 @@
--- Satria Nusantara - Guru 1.0.0 - jalankan dengan apply_migration setelah inti keamanan (thb_inti.sql) terpasang. Aman diulang.
+-- Satria Nusantara - Guru 1.0.1 - jalankan dengan apply_migration setelah inti keamanan (thb_inti.sql) terpasang. Aman diulang.
 select private.thb_pasang('satria_', 'Satria Nusantara - Guru');
 select private.thb_tabel('satria_', $spek${"nama": "jurnal", "urut": "tanggal", "kolom": [{"nama": "tanggal", "jenis": "tanggal", "bawaan": "hari ini", "wajib": true}, {"nama": "kelas", "wajib": true, "maks": 12, "saring": true}, {"nama": "catatan", "judul": "Catatan guru", "jenis": "paragraf", "maks": 600, "wajib": true}], "hak": {"admin": "lihat tambah ubah hapus", "guru": "lihat tambah ubah hapus"}, "batas": {"guru": "kelas"}}$spek$::jsonb);
 -- khusus.sql - simpanan petualangan per akun + kemajuan murid untuk guru
